@@ -12,10 +12,11 @@ Retrieve REST results from the MusicBrainz API
         artist_obj = jsonpickle.decode(artist.reponse)
         print(artist_obj["sort-name"])
 """
+
 from .music_brainz_api import MusicBrainzAPI
 
-VERSION = (0,1,8)
+VERSION = (0, 2, 0)
 
-VERSION_STRING = '.'.join(map(str, VERSION))
+VERSION_STRING = ".".join(map(str, VERSION))
 
-MusicBrainzAPI
+__all__ = ["MusicBrainzAPI"]

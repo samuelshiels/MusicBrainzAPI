@@ -1,0 +1,11 @@
+# ./.tmuxinator.yml
+name: MusicBrainzAPI
+root: .
+
+windows:
+  - command:
+      layout: main-vertical
+  - editor:
+      layout: main-vertical
+      panes:
+        - editor: vim

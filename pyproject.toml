@@ -1,28 +1,25 @@
-[build-system]
-requires = [
-  "hatchling",
-]
-build-backend = "hatchling.build"
 [project]
 name = "music_brainz_api_micro"
-version = "0.1.10"
-authors = [
-  { name = "Samuel Shiels" },
-]
+version = "0.2.0"
+authors = [{ name = "Samuel Shiels" }]
 description = "A micro client for MusicBrainz, implements simple functions to retrieve information"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"] # Or globs like ["LICEN[CS]E*", "NOTICE*"]
 requires-python = ">=3.11.5"
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Other Environment",
   "Intended Audience :: Developers",
   "Intended Audience :: System Administrators",
-  "License :: OSI Approved :: MIT License",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3",
   "Topic :: Utilities",
 ]
-dependencies = [
-  "jsonpickle",
-  "rest_client_micro",
-]
+dependencies = ["jsonpickle", "rest_client_micro"]
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["ruff>=0.17.7"]
