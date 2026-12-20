@@ -1,11 +1,11 @@
 [project]
 name = "music_brainz_api_micro"
-version = "0.2.0"
+version = "0.3.0"
 authors = [{ name = "Samuel Shiels" }]
 description = "A micro client for MusicBrainz, implements simple functions to retrieve information"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"] # Or globs like ["LICEN[CS]E*", "NOTICE*"]
+license-files = ["LICENSE"]
 requires-python = ">=3.11.5"
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -16,10 +16,16 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Utilities",
 ]
-dependencies = ["jsonpickle", "rest_client_micro"]
+dependencies = ["jsonpickle>=4.1.0,<4.2", "rest_client_micro>=0.4.0,<0.5"]
 [build-system]
 requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = ["ruff>=0.17.7"]
+dev = ["pytest>=9.2.0", "responses>=0.26.3", "ruff>=0.17.7"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "RUF022"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
