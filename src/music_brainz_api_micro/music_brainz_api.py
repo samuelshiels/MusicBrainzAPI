@@ -47,7 +47,7 @@ class MusicBrainzAPI(BaseRESTAPI):
         :param config_dir: Directory to store/use configuration
         :param cache_dir: Directory to store cached data
         :param cache_refresh_mins: Duration to store cache data
-            (default 10800 minutes)
+            (default 10800 minutes, 7.5 days)
         :param force_cache: Bypass cached data and force a rest call
             (default False)
         :param use_cache: Store and read results from cache
