@@ -5,13 +5,20 @@ to conform to MusicBrainz API standards
 """
 
 import logging
+from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
 import jsonpickle
 from rest_client_micro import BaseRESTAPI
 from rest_client_micro import Response as R
 
-from .cover_reponse import CoverResponse as CR
+from . import CoverResponse as CR
+
+try:
+    # Must match [project] name in pyproject.toml
+    VERSION_STRING = version("music_brainz_api_micro")
+except PackageNotFoundError:
+    VERSION_STRING = "0.0.0-dev"
 
 
 class MusicBrainzAPI(BaseRESTAPI):
@@ -49,11 +56,9 @@ class MusicBrainzAPI(BaseRESTAPI):
         self.logger = logging.getLogger(__name__)
         app_name = "MusicBrainzAPI"
         root_endpoint = "https://musicbrainz.org/ws/2/"
-        user_agent = (
-            "MusicBrainzAPI/0.1 (https://github.com/samuelshiels/MusicBrainzAPI)"
-        )
+        user_agent = f"MusicBrainzAPI/{VERSION_STRING} (https://github.com/samuelshiels/MusicBrainzAPI)"
         sleep_ms = 1100
-        # Auth is not needed at the moment for MusicBrainz, we just need to be polite with sleep
+        # Auth is not needed at the moment for MusicBrainz, we just need to be polite with sleep of at least 1s (1000ms)
         basic_auth = None
 
         super().__init__(
@@ -77,7 +82,7 @@ class MusicBrainzAPI(BaseRESTAPI):
         :returns: Response, check for error property True or False, if
             False 'response' property can be used
         """
-        return self._run_call(
+        return self.run_call(
             f"artist/{mbid}", {"inc": "aliases+release-groups"}, "get", mbid
         )
 
@@ -89,7 +94,7 @@ class MusicBrainzAPI(BaseRESTAPI):
         :returns: Response, check for error property True or False, if
             False 'response' property can be used
         """
-        return self._run_call(
+        return self.run_call(
             f"artist/{mbid}", {"inc": "aliases+release-groups"}, "get", mbid
         )
 
@@ -101,7 +106,7 @@ class MusicBrainzAPI(BaseRESTAPI):
         :returns: Response, check for error property True or False, if
             False 'response' property can be used
         """
-        return self._run_call(
+        return self.run_call(
             f"release/{mbid}",
             {"inc": "aliases+artist-credits+labels+discids+recordings"},
             "get",
@@ -116,7 +121,7 @@ class MusicBrainzAPI(BaseRESTAPI):
         :returns: Response, check for error property True or False, if
             False 'response' property can be used
         """
-        return self._run_call(
+        return self.run_call(
             f"release-group/{mbid}", {"inc": "aliases+artist-credits"}, "get", mbid
         )
 
@@ -143,12 +148,17 @@ class MusicBrainzAPI(BaseRESTAPI):
         :param mbid: MusicBrainz recording ID including dashes
         :returns: CoverResponse object or None
         """
-        recording_rels = self._run_call(
+        recording_rels = self.run_call(
             f"recording/{recording_mbid}",
             {"inc": "aliases+work-rels+artist-credits"},
             "get",
             recording_mbid,
         )
+        print(recording_rels)
+        print(recording_rels.error)
+        print(recording_rels.error_text)
+
+        print(recording_rels.response)
         if recording_rels.error is False:
             thawed: dict[str, Any] = jsonpickle.decode(recording_rels.response)
             if "relations" not in thawed:

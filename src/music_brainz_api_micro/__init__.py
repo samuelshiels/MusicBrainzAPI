@@ -13,10 +13,7 @@ Retrieve REST results from the MusicBrainz API
         print(artist_obj["sort-name"])
 """
 
+from .cover_reponse import CoverResponse
 from .music_brainz_api import MusicBrainzAPI
 
-VERSION = (0, 2, 0)
-
-VERSION_STRING = ".".join(map(str, VERSION))
-
-__all__ = ["MusicBrainzAPI"]
+__all__ = ["VERSION_STRING", "CoverResponse", "MusicBrainzAPI"]
