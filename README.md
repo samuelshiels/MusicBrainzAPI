@@ -17,7 +17,7 @@ result = mb.get_artist_by_mbid(
     "35f92c4a-69d0-4ed1-ab9e-05259db89d14"
     )
 if result.error is False:
-    artist_obj = jsonpickle.decode(result.reponse)
+    artist_obj = jsonpickle.decode(result.response)
     print(artist_obj["sort-name"])
     # "At the Gates"
 ```
