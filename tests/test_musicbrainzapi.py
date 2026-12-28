@@ -91,14 +91,17 @@ def test_get_artist_by_mbid(responses: RequestsMock):
     assert thawed["sort-name"] == "At the Gates"
 
 
-def stest_get_release_titles_by_artist():
-    """
-    Test returning the full release list of an artist, implicitly
-    tests get_releases_by_artist, we tentively check the length
-    of the returned array
-    """
-    mb = MB()
-    # mb.root_endpoint = "http://127.0.0.1:3000/"
-    artist_mbid_list = ["35f92c4a-69d0-4ed1-ab9e-05259db89d14"]
-    releases = mb.get_release_titles_by_artist(artist_mbid_list[0])
-    assert len(releases) > 24
+def test_get_release_titles_by_artist(responses: RequestsMock):
+    mbid = "35f92c4a-69d0-4ed1-ab9e-05259db89d14"
+    responses.add(
+        method="GET",
+        url=f"https://musicbrainztest.example.com/artist/{mbid}",
+        match=[matchers.query_param_matcher({"inc": "aliases+release-groups"})],
+        json={"release-groups": [{"title": "Demo A"}, {"title": "試聽 B"}]},
+        status=200,
+    )
+    mb = MusicBrainzAPI(use_cache=False)
+    mb.sleep_ms = 0
+    mb.root_endpoint = "https://musicbrainztest.example.com/"
+
+    assert mb.get_release_titles_by_artist(mbid) == ["Demo A", "試聽 B"]
